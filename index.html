@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Écran TV - Vidéo en boucle</title>
+  <style>
+    html, body {
+      margin: 0; padding: 0; height: 100%; background: black;
+      overflow: hidden;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: black;
+    }
+  </style>
+</head>
+<body>
+  <video id="player"
+    src="https://ivazio.sharepoint.com/Documents%20partages/Communication/Ecrans%20TV/%C3%89cran%20TV.mp4"
+    autoplay loop muted playsinline>
+    Votre navigateur ne supporte pas la vidéo HTML5.
+  </video>
+
+  <script>
+    const player = document.getElementById('player');
+
+    // Quand la vidéo est prête, tente le plein écran
+    player.addEventListener('loadeddata', () => {
+      if (player.requestFullscreen) {
+        player.requestFullscreen();
+      } else if (player.webkitRequestFullscreen) { // Safari
+        player.webkitRequestFullscreen();
+      } else if (player.msRequestFullscreen) { // IE/Edge
+        player.msRequestFullscreen();
+      }
+    });
+
+    // Recharge la page toutes les 5 minutes (300000 ms)
+    setInterval(() => {
+      location.reload(true);
+    }, 300000);
+  </script>
+</body>
+</html>
